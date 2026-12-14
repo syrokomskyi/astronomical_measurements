@@ -1,112 +1,151 @@
-# Astronomical Measurements
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/astronomical_measurements?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/astronomical_measurements?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/astronomical_measurements?style=for-the-badge)
+Keep and convert astronomical distances in Dart: one `Unit` type carrying a value and scale — from millimetres to gigaparsecs — with exact-ratio conversions and type-safe equality.
 
-![Cover - Astronomical Measurements](https://raw.githubusercontent.com/syrokomskyi/astronomical_measurements/master/images/cover.webp)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/astronomical_measurements.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/astronomical_measurements)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/astronomical_measurements?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/astronomical_measurements)
-[![Publisher](https://img.shields.io/pub/publisher/astronomical_measurements?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[![Pub version](https://img.shields.io/pub/v/astronomical_measurements.svg)](https://pub.dev/packages/astronomical_measurements)
+[![CI](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/astronomical_measurements)](https://pub.dev/packages/astronomical_measurements/score)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/astronomical_measurements/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/astronomical_measurements/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/astronomical_measurements?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/astronomical_measurements/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/astronomical_measurements?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/astronomical_measurements/issues)
-[![Pub Score](https://img.shields.io/pub/points/astronomical_measurements?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/astronomical_measurements/score)
+[pub.dev](https://pub.dev/packages/astronomical_measurements) | [API reference](https://pub.dev/documentation/astronomical_measurements/latest/) | [Repository](https://github.com/syrokomskyi/astronomical_measurements) | [License](https://github.com/syrokomskyi/astronomical_measurements/blob/master/LICENSE)
 
-Keeping and converting astronomical measurements.
-Easy-to-use and [well-tested](https://github.com/syrokomskyi/astronomical_measurements/tree/master/test) Dart package.
-Feel free to use it in your awesome project.
+## Quick start
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/astronomical_measurements/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/astronomical_measurements)
+### AI-agent-assisted use
 
-Share some ❤️ and star repo to support the [Astronomical Measurements](https://github.com/syrokomskyi/astronomical_measurements).
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-_If you write an article about **AstronomicalMeasurements** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+**Integrate the package into your project:**
 
-## 🚀 Usage
+> Add the Dart package `astronomical_measurements` to this project. Use `package:astronomical_measurements/astronomical_measurements.dart` and the package's `Unit` type instead of handwritten conversion factors. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-### Converting
+**Convert interplanetary distances for a visualization:**
+
+> Convert a list of planetary distances given in astronomical units into kilometres and light years with `astronomical_measurements` in a Dart application. Print a small conversion table, and make any required project changes.
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add astronomical_measurements
+```
+
+Import it:
+
+```dart
+import 'package:astronomical_measurements/astronomical_measurements.dart';
+```
+
+Convert one distance across scales:
 
 ```dart
 final u = Unit.parsec(12);
 print('$u = ${u.toLightYear} = ${u.toKilometre}');
-
 ```
 
 ```text
-12.0 pc = 39.138765325920005 ly = 2475178.5718530393 au = 370281443951481.56 km
+12.0 pc = 39.138765325920005 ly = 370281443951481.56 km
 ```
 
-See also the folder [test](https://github.com/syrokomskyi/astronomical_measurements/tree/master/test) for the use cases.
+## Capability map
 
-## 🧮 Supported Units
+One `Unit` type combines a `double` value with a `UnitType`; conversions walk exact ratios between adjacent scales. `Distance` keeps a compound multi-scale value.
 
-### Distance, Size
+| Member | Kind | Description |
+| --- | --- | --- |
+| `Unit` | class | Immutable value-type pair. Equality compares value and type exactly. |
+| `Unit.gigaparsec` … `Unit.millimetre` | factories | Construct a distance in a supported scale. |
+| `toGigaparsec` … `toMillimetre` | getters | Convert to another scale through exact chained ratios. |
+| `convertTo` | method | The general conversion behind the getters. |
+| `+`, `-` | operators | Add or subtract another `Unit` — auto-converted to the left scale — or a plain number. |
+| `round` / `floor` / `ceil` family | methods | Rounding in the current scale; `equalsDigits` controls default decimal places. |
+| `nepper` | method | Ratio of this value to another unit converted into the same scale. |
+| `Distance` | class | Compound distance keeping several scales at once, with `+`, `-`, and negation; zero components drop out. |
+| `UnitType` | enum | Every supported scale with its symbol and ratio to the next larger one. |
 
-- gigaparsec
-- megaparsec
-- kiloparsec
-- parsec
-- light year
-- million astronomical units
-- thousand astronomical units
-- hundred astronomical units
-- astronomical unit
-- million kilometres
-- thousand kilometres
-- hundred kilometres
-- kilometre
-- metre
-- centimetre
-- millimetre
+Supported constructible scales, largest to smallest: gigaparsec, megaparsec, kiloparsec, parsec, light year, astronomical unit, kilometre, metre, centimetre, millimetre. The enum carries additional intermediate scales (million, thousand, and hundred astronomical units and kilometres) that conversions chain through.
 
-## ✨ What's New
+## Usage
 
-Look at [changelog](https://pub.dev/packages/astronomical_measurements/changelog).
+The examples assume the import:
 
-## 👋 Welcome
+```dart
+import 'package:astronomical_measurements/astronomical_measurements.dart';
+```
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/astronomical_measurements/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/astronomical_measurements/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+### Convert across scales
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+```dart
+final u = Unit.parsec(12);
+print('$u = ${u.toLightYear} = ${u.toKilometre}');
+```
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+```text
+12.0 pc = 39.138765325920005 ly = 370281443951481.56 km
+```
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+### Arithmetic with mixed scales
 
-The package **AstronomicalMeasurements** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/astronomical_measurements). Feel free to report issues
-or create a pull-request there.
+```dart
+final sum = Unit.lightYear(1) + Unit.parsec(1);
+print(sum);
+```
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/astronomical_measurements).
+```text
+4.26156377716 ly
+```
 
-And here is a curated list of how you can help:
+The right operand converts into the scale of the left operand before the operation.
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+### Compound distances
 
-## ✅ TODO (perhaps)
+```dart
+final d = Distance.lightYears(3) + Distance.parsecs(2);
+print(d);
+```
 
-Once you start using the **AstronomicalMeasurements**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+```text
+2.0 pc 3.0 ly
+```
 
-- A mass.
+A `Distance` keeps each scale as its own component — useful when the input naturally arrives in mixed units.
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+## Platform notes and limitations
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+The package is pure Dart, offline, and runs wherever the Dart SDK runs.
+
+Values are doubles, so conversions accumulate floating-point error across long chains — the light-year-to-parsec ratio is itself a defined constant, not an exact one. `equalsDigits` only affects explicit rounding helpers, not equality: two units are equal when their value and type match exactly.
+
+Only distance scales exist today.
+
+## Verification
+
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+See [Dart CI](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/astronomical_measurements/tree/master/test).
+
+## Contributing
+
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/astronomical_measurements/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/astronomical_measurements/issues) for bug reports and feature proposals.
+
+## Acknowledgements
+
+No additional acknowledgements are recorded for this package.
+
+## License and attribution
+
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/astronomical_measurements/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering

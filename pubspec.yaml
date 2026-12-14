@@ -1,8 +1,7 @@
 name: astronomical_measurements
 description: >-
-  The library for keeping and converting astronomical measurements.
-  Feel free to use it in your awesome projects.
-repository: https://github.com/signmotion/astronomical_measurements.git
+  Keep and convert astronomical distances in Dart: one Unit type carrying a value and scale, from millimetres to gigaparsecs, with exact-ratio conversions.
+repository: https://github.com/syrokomskyi/astronomical_measurements
 topics:
   - measurements
   - astronomical
