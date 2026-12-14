@@ -132,7 +132,7 @@ class Unit extends Equatable {
   int floorValue() => value.floor();
 
   /// Like [round] from math.
-  Unit round([int decimalPlaces = 0]) => Unit(
+  Unit round([int decimalPlaces = -1]) => Unit(
         _round(value, decimalPlaces),
         type,
         equalsDigits: equalsDigits,
@@ -142,7 +142,7 @@ class Unit extends Equatable {
   int roundIntValue() => value.round();
 
   /// Rounded to [decimalPlaces] value.
-  double roundValue([int decimalPlaces = 0]) => _round(value, decimalPlaces);
+  double roundValue([int decimalPlaces = -1]) => _round(value, decimalPlaces);
 
   /// Copied from `dart_helpers` package.
   double _round(num x, [int decimalPlaces = -1]) {
@@ -267,24 +267,6 @@ class Unit extends Equatable {
 
     return false;
   }
-
-  /// [other] will be converted to current [type].
-  @override
-  bool operator ==(Object other) {
-    if (other is num) {
-      return _round(value) == _round(other);
-    }
-
-    if (other is Unit) {
-      final converted = other.convertTo(type);
-      return _round(value) == _round(converted.value);
-    }
-
-    return false;
-  }
-
-  @override
-  int get hashCode => _round(value).hashCode + 121 * type.hashCode;
 
   @override
   List<Object?> get props => [value, type];

@@ -3,6 +3,12 @@
 All notable changes to the project `AstronomicalMeasurements` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Aligned `Unit` equality and hashing with the documented exact value/type contract.
+- Fixed omitted rounding precision to honor `equalsDigits`.
+- Corrected the `length` package topic spelling.
+
 ## 0.2.8
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
