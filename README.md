@@ -1,7 +1,15 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/astronomical_measurements/master/images/warpgogol-mark.png) open engineering
 
-Keep and convert astronomical distances in Dart: one `Unit` type carrying a value and scale — from millimetres to gigaparsecs — with exact-ratio conversions and type-safe equality.
+Keep and convert astronomical distances in Dart: one `Unit` type carrying a value and scale — from millimetres to gigaparsecs — with fixed-ratio conversions and type-safe equality.
 
+
+API fingerprint:
+
+```dart
+final distance = Unit.parsec(12);
+final lightYears = distance.toLightYear;
+final kilometres = distance.toKilometre;
+```
 
 [![Pub version](https://img.shields.io/pub/v/astronomical_measurements.svg)](https://pub.dev/packages/astronomical_measurements)
 [![CI](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml)
@@ -11,17 +19,29 @@ Keep and convert astronomical distances in Dart: one `Unit` type carrying a valu
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `astronomical_measurements` to this project. Use `package:astronomical_measurements/astronomical_measurements.dart` and the package's `Unit` type instead of handwritten conversion factors. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `astronomical_measurements` to this project.
+
+Inspect the installed package version and public API. Use `package:astronomical_measurements/astronomical_measurements.dart` and the package's `Unit` type instead of handwritten conversion factors while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Convert interplanetary distances for a visualization:**
 
-> Convert a list of planetary distances given in astronomical units into kilometres and light years with `astronomical_measurements` in a Dart application. Print a small conversion table, and make any required project changes.
+```text
+Convert a list of planetary distances given in astronomical units into kilometres and light years with `astronomical_measurements` in a Dart application.
+
+Print a small conversion table with input values, converted values, and units.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -113,7 +133,7 @@ A `Distance` keeps each scale as its own component — useful when the input nat
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The package is pure Dart, offline, and runs wherever the Dart SDK runs.
 
@@ -124,6 +144,8 @@ Only distance scales exist today.
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/astronomical_measurements/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/astronomical_measurements/tree/master/test).
 
@@ -142,10 +164,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/astronomical_measurements/master/images/warpgogol-mark.png) open engineering
