@@ -1,71 +1,103 @@
 # Changelog
 
-All notable changes to the project `AstronomicalMeasurements` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Aligned `Unit` equality and hashing with the documented exact value/type contract.
-- Fixed omitted rounding precision to honor `equalsDigits`.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+
+### Fixed
+
+- `Unit` equality and hashing now follow the documented exact value/type contract.
+- Omitted rounding precision now honors `equalsDigits`.
 - Corrected the `length` package topic spelling.
 
 ## 0.2.8
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.2.7
 
-- Changed the style for shields in `README`.
-- Added a link to [Awesome Flutter](https://github.com/Solido/awesome-flutter) in `example/README`.
-- Stabilized CI for tests.
-- Excluded some folders from the analysis.
-- Updated cover.
+### Docs
+
+- Updated shields, cover art, and the example README.
+
+### CI/Infra
+
+- Stabilized CI test execution and narrowed analysis exclusions.
 
 ## 0.2.6
 
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, replaced badges with supported platforms to <https://badgen.net/pub>, etc.
+### Docs
+
+- Iterated on README presentation and supported-platform metadata.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.2.5
 
-- Added a link to [CodeTriangle](https://codetriage.com) in `README`.
-- Provided CodeFactor badge in `README`.
-- Added emojis to **Usage** and **Welcome** sections in `README`.
-- Changed a representation of supported platforms and SDKs in `README`.
+### Docs
+
+- Added contribution, quality, platform, and SDK information to README.
 
 ## 0.2.4
 
-- Added a help for first-time contributor in `README`.
-- Provided supported platforms.
-- Included a link to tests from `README`.
+### Docs
+
+- Added first-time-contributor guidance, supported platforms, and test links.
 
 ## 0.2.3
 
-- Provided CI.
-- Added badges to `README`.
+### CI/Infra
+
+- Added CI and README badges.
 
 ## 0.2.2
 
-- Decreased a cap for Dart SDK.
-- Provided a documentation.
-- Added `README` to example and updated the root `README`.
+### Docs
+
+- Added package and example documentation.
+
+### CI/Infra
+
+- Lowered the Dart SDK upper bound.
 
 ## 0.2.1
 
-- Added a cover to `README`.
+### Docs
+
+- Added cover artwork.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.2.0
 
-- Introduced the records `Unit2` and `Unit3`.
+### Added
+
+- Introduced the `Unit2` and `Unit3` records.
 
 ## 0.1.1
 
+### Added
+
 - Added `UnitType.undefined`.
-- Updated `README`.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
